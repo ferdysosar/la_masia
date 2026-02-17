@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Masía - Mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0D0D0D;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav a:hover, .nav a.active {
+            color: #00FF88;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #00FF88;
+            color: #0D0D0D;
+        }
+        
+        .btn-primary:hover {
+            background: #00cc6a;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .hero-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #00FF88, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #00FF88;
+            color: #00FF88;
+        }
+        
+        .btn-outline:hover {
+            background: #00FF88;
+            color: #0D0D0D;
+        }
+        
+        /* Location Section */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00FF88;
+            color: #00FF88;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: #1A1A1A;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .map-pin {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            background: #1A1A1A;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: #00FF88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+        
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #00FF88, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Players Grid with Spotlight */
+        .players-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #0D0D0D 0%, #111111 100%);
+        }
+        
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .player-card {
+            background: #1A1A1A;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .player-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(400px circle at 50% 50%, rgba(0, 255, 136, 0.15), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .player-card.active {
+            transform: scale(1.05);
+            border-color: #00FF88;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        }
+        
+        .player-card.active::before {
+            opacity: 1;
+        }
+        
+        .player-card:not(.active) {
+            opacity: 0.5;
+        }
+        
+        .player-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00FF88, #FF6B35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .player-nickname {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .player-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Video Card */
+        .video-card {
+            background: #1A1A1A;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover {
+            border-color: #00FF88;
+            transform: translateY(-5px);
+        }
+        
+        .video-thumb {
+            aspect-ratio: 16/9;
+            background: #242424;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 255, 136, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+        
+        .video-info {
+            padding: 1rem;
+        }
+        
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .video-meta {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+        }
+        
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .players-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span>⚽</span>
+                <span>LA MASÍA</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="active">📍 Inicio</a>
+                <a href="#">👥 Jugadores</a>
+            </nav>
+            <button class="btn btn-primary">👤 Entrar</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-emoji">⚽</div>
+        <h1 class="hero-title">LA MASÍA</h1>
+        <p class="hero-subtitle">EL FÚTBOL DEL BARRIO</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">Ver Jugadores</button>
+            <button class="btn btn-outline">Saber Más</button>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section">
+        <h2 class="section-title">
+            <span style="color: #00FF88;">📍</span>
+            HOY JUGAMOS EN
+        </h2>
+        <div class="location-badge">
+            <span>📍</span>
+            Parque Mburicao
+        </div>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div class="map-pin">📍</div>
+                <p>Google Maps se mostrará aquí</p>
+                <p style="font-size: 0.8rem; margin-top: 0.5rem;">(Mapa interactivo embebido)</p>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">30</div>
+                <div class="stat-label">JUGADORES</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">156</div>
+                <div class="stat-label">JUGADAS ESTE MES</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">48</div>
+                <div class="stat-label">VIDEOS SUBIDOS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Players Section with Spotlight Effect -->
+    <section class="players-section">
+        <div class="section" style="padding-bottom: 2rem;">
+            <h2 class="section-title">
+                <span style="color: #FF6B35;">🔥</span>
+                NUESTROS CRACKS
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); margin-top: -1rem;">
+                Cada 3 segundos, un jugador se ilumina. Pasa el mouse para pausar.
+            </p>
+        </div>
+        
+        <div class="players-grid">
+            <!-- Player 1 - ACTIVE (iluminado) -->
+            <div class="player-card active">
+                <div class="player-avatar">P</div>
+                <div class="player-nickname">PEPI</div>
+                <div class="player-desc">Derecho, banda derecha. Especialista en centros al área.</div>
+            </div>
+            
+            <!-- Player 2 - INACTIVE (atenuado) -->
+            <div class="player-card">
+                <div class="player-avatar">J</div>
+                <div class="player-nickname">JUAN</div>
+                <div class="player-desc">Zurdo, delantero. El goleador del equipo.</div>
+            </div>
+            
+            <!-- Player 3 -->
+            <div class="player-card">
+                <div class="player-avatar">L</div>
+                <div class="player-nickname">LUIS</div>
+                <div class="player-desc">Portero. Reflejos de gato.</div>
+            </div>
+            
+            <!-- Player 4 -->
+            <div class="player-card">
+                <div class="player-avatar">C</div>
+                <div class="player-nickname">CARLOS</div>
+                <div class="player-desc">Central, capitán. Líder nato.</div>
+            </div>
+            
+            <!-- Player 5 -->
+            <div class="player-card">
+                <div class="player-avatar">M</div>
+                <div class="player-nickname">MIGUEL</div>
+                <div class="player-desc">Mediocampista. El cerebro del equipo.</div>
+            </div>
+            
+            <!-- Player 6 -->
+            <div class="player-card">
+                <div class="player-avatar">D</div>
+                <div class="player-nickname">DIEGO</div>
+                <div class="player-desc">Lateral izquierdo. Velocidad pura.</div>
+            </div>
+            
+            <!-- Player 7 -->
+            <div class="player-card">
+                <div class="player-avatar">A</div>
+                <div class="player-nickname">ANDY</div>
+                <div class="player-desc">Extremo. Regate imparable.</div>
+            </div>
+            
+            <!-- Player 8 -->
+            <div class="player-card">
+                <div class="player-avatar">R</div>
+                <div class="player-nickname">ROBER</div>
+                <div class="player-desc">Defensa. Muro infranqueable.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Videos -->
+    <section class="section">
+        <h2 class="section-title">
+            <span style="color: #FFD700;">🎬</span>
+            ÚLTIMAS JUGADAS
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div class="video-card">
+                <div class="video-thumb">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Golazo de volea</div>
+                    <div class="video-meta">Pepi • Hace 2 horas</div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumb">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Paradón del portero</div>
+                    <div class="video-meta">Luis • Hace 5 horas</div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumb">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Jugada colectiva</div>
+                    <div class="video-meta">Miguel • Ayer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <span style="font-size: 1.2rem;">⚽</span>
+            <span style="font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">LA MASÍA</span>
+        </div>
+        <p>El fútbol del barrio. Desde 2024.</p>
+    </footer>
+
+    <script>
+        // Simulación del efecto spotlight rotativo
+        const cards = document.querySelectorAll('.player-card');
+        let currentIndex = 0;
+        
+        function rotateSpotlight() {
+            cards.forEach((card, index) => {
+                card.classList.remove('active');
+                if (index === currentIndex) {
+                    card.classList.add('active');
+                }
+            });
+            currentIndex = (currentIndex + 1) % cards.length;
+        }
+        
+        setInterval(rotateSpotlight, 3000);
+        
+        // Pausar al hacer hover
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
